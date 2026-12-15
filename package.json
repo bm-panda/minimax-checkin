@@ -1,0 +1,11 @@
+{
+  "name": "minimax-code-checkin",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "MiniMax Code 每日自动签到（不忙盒子脚本）",
+  "engines": {
+    "node": ">=v20.0"
+  },
+  "dependencies": {}
+}

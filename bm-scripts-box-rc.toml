@@ -1,0 +1,43 @@
+[bmscriptsbox]
+
+[bmscriptsbox.info]
+id = "cf8b3929-23dd-4362-91bd-91e38cc655ea"
+name = "MiniMax自动签到"
+desc = "MiniMax Code 每日自动签到脚本工具 | 自动续期登录状态，一键领取每日积分，支持定时任务无人值守签到"
+version = "1.0.1"
+icon = "./imgs/minimax.png"
+
+[bmscriptsbox.runtime]
+language = "node.js"
+language_version = ">=v20.0"
+entry = "main.js"
+terminal = "always"
+
+[bmscriptsbox.schedule]
+enabled = true
+
+[bmscriptsbox.params_form]
+enabled = true
+
+[[bmscriptsbox.params]]
+name = "region"
+label = "签到区域"
+type = "str"
+default = "auto"
+choices = ["auto", "cn", "en"]
+choice_labels = { auto = "自动（优先国内站）", cn = "国内站", en = "海外站" }
+description = "使用哪个区域的 MiniMax Code 登录凭据；自动模式按 cn → en 顺序尝试"
+
+[[bmscriptsbox.params]]
+name = "data_dir"
+label = "数据目录"
+type = "str"
+default = ""
+description = "不用填、保持默认即可、留空自动读取用户目录下的 .minimax（旧版为 .mavis）"
+
+[[bmscriptsbox.params]]
+name = "dry_run"
+label = "只查询不领取"
+type = "bool"
+default = false
+description = "开启后只读取签到表状态，不调用领取接口"
